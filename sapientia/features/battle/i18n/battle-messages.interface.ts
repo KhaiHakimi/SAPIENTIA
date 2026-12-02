@@ -37,6 +37,10 @@ export interface BattleMessages {
   foeFainted: (monster: string) => string;
   winStats: (right: number, wrong: number) => string;
   reward: (hero: string, xp: number, coins: number) => string;
+  /** After a win at a level already beaten: only the first win pays. */
+  practiceOnly: string;
+  /** The server could not be reached or refused the request; the fight cannot go on. */
+  serverError: string;
   unlocked: (level: string) => string;
   revisit: (chapter: string, wrong: number) => string;
   heroFainted: (hero: string) => string;

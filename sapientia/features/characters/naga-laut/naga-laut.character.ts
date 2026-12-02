@@ -1,4 +1,5 @@
 import type { Monster } from '../interfaces/character.interface';
+import { MONSTER_HIT } from '../constants/monster-hit.constants';
 import moves from './naga-laut.module.css';
 
 /** Level 2, Medium: a sea serpent that rears back and strikes with a wave. */
@@ -14,6 +15,6 @@ export const nagaLaut: Monster = {
     frames: { idle: { first: 0, count: 4 }, attack: { first: 4, count: 7 }, hit: { first: 11, count: 2 }, die: { first: 13, count: 4 } },
   },
   moves: { attack: moves.attack },
-  hit: 20,
+  hit: MONSTER_HIT[2],
   level: 2,
 };

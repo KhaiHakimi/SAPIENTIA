@@ -12,6 +12,8 @@ export interface ShopMessages {
   notEnoughCoins: string;
   bought: (item: string) => string;
   equipped: (item: string) => string;
+  /** The server could not be reached, or refused for another reason. */
+  failed: string;
   coins: (count: number) => string;
   close: string;
 }

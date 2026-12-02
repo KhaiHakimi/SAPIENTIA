@@ -1,8 +1,9 @@
-import type { QuizQuestion } from './quiz.interface';
-
-/** One run through a monster's questions. A wrong answer sends the question to the back of the queue. */
+/**
+ * One run through a level's questions, as the server keeps it. `queue` holds question ids, the one being asked first; a wrong
+ * answer sends that question to the back.
+ */
 export interface BattleRun {
-  queue: readonly QuizQuestion[];
+  queue: readonly string[];
   foeHp: number;
   foeMax: number;
   heroHp: number;
@@ -12,8 +13,11 @@ export interface BattleRun {
 
 export type AnswerOutcome = 'next' | 'win' | 'lose';
 
-/** Attempts and wins at one level of one chapter, kept in this browser. */
+/** Finished fights (won or lost) at one level of one chapter. */
 export interface BattleRecord {
   attempts: number;
   wins: number;
 }
+
+/** Records keyed by stage, `<chapter id>:<level>` (see stageKey). */
+export type BattleStats = Readonly<Record<string, BattleRecord>>;

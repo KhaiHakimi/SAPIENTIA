@@ -28,9 +28,19 @@ export function createPupilStoreFamily<T>(options: PersistentStoreOptions<T>): P
 }
 
 /**
- * Removes data saved under the bare keys. On a shared browser nobody can tell which pupil it belonged to, so it is dropped rather
- * than handed to whoever signs in next.
+ * Board data the server keeps now (student board review, December 2026): shop, fight records and the pahlawan. Whatever a
+ * browser still holds under these keys is stale and is never read again.
  */
-export function removeLegacyPupilKeys(): void {
+const RETIRED_KEYS = ['sapientia.shop', 'sapientia.battles', 'sapientia.knight', 'sapientia.pahlawan.outfit'];
+
+/**
+ * Removes data saved under the bare keys (on a shared browser nobody can tell which pupil it belonged to, so it is dropped rather
+ * than handed to whoever signs in next) and this pupil's copies of the retired keys.
+ */
+export function removeLegacyPupilKeys(studentId: string): void {
   legacyKeys.forEach((key) => removeItem(key));
+  for (const key of RETIRED_KEYS) {
+    removeItem(key);
+    removeItem(pupilStorageKey(key, studentId));
+  }
 }

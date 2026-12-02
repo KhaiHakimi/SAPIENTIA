@@ -1,4 +1,7 @@
-/** What every piece of homework pays when the pupil ticks it: one rate, so no subject or teacher looks worth more. */
+/**
+ * What every piece of homework pays once the teacher records the hand-in (worked out on the server): one rate, so no subject or
+ * teacher looks worth more. The pupil's own tick pays nothing, or ticking everything would be free XP.
+ */
 export const QUEST_XP = 30;
 export const QUEST_COINS = 10;
 

@@ -1,29 +1,45 @@
 'use client';
 
-import { usePupilStore } from '@/shared/components/PupilStoreProvider';
-import { usePersistentStore } from '@/shared/hooks/usePersistentStore';
+import { useState } from 'react';
+import { usePupilProgress, useSetPupilProgress } from '@/features/pupil-progress/hooks/usePupilProgress';
+import { buyShopItem, equipShopItem } from '@/features/pupil-progress/services/pupil-progress.client';
+import { ApiError } from '@/shared/api/api-client';
 import type { ShopItem, ShopState } from '../interfaces/shop-item.interface';
-import { buyItem, equipItem, type BuyResult } from '../services/shop.service';
-import { shopStores } from '../services/shop.store';
+
+export type ShopOutcome = 'done' | 'not-enough-coins' | 'failed';
 
 export interface ShopApi {
   state: ShopState;
-  buy: (item: ShopItem, balance: number) => BuyResult['outcome'];
-  equip: (item: ShopItem) => void;
+  /** True while a purchase or a change of look is with the server; the buttons wait for it. */
+  busy: boolean;
+  buy: (item: ShopItem) => Promise<ShopOutcome>;
+  equip: (item: ShopItem) => Promise<ShopOutcome>;
 }
 
+/** The pupil's shop. The server decides every purchase against the balance it works out, and answers with the new progress. */
 export function useShop(): ShopApi {
-  const store = usePupilStore(shopStores);
-  const state = usePersistentStore(store);
+  const progress = usePupilProgress();
+  const setProgress = useSetPupilProgress();
+  const [busy, setBusy] = useState(false);
+
+  const send = async (request: () => Promise<Awaited<ReturnType<typeof buyShopItem>>>): Promise<ShopOutcome> => {
+    setBusy(true);
+    try {
+      setProgress(await request());
+      return 'done';
+    } catch (error) {
+      if (error instanceof ApiError && error.fields.itemId === 'not_enough_coins') return 'not-enough-coins';
+      console.error('Shop request failed', error);
+      return 'failed';
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return {
-    state,
-    buy(item, balance) {
-      const result = buyItem(store.getSnapshot(), item, balance);
-      if (result.outcome === 'bought') store.set(result.state);
-      return result.outcome;
-    },
-    equip(item) {
-      store.set((current) => equipItem(current, item));
-    },
+    state: progress.shop,
+    busy,
+    buy: (item) => send(() => buyShopItem(item.id)),
+    equip: (item) => send(() => equipShopItem(item.id)),
   };
 }

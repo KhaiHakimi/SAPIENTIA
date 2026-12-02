@@ -87,7 +87,7 @@ Sprint 12 is built in two parts. Part 1 is the homework itself, the teacher's si
 **S12-5. The board shows my homework and my week (part 2).** As a pupil, I want my board's quests and timetable to be my class's real ones, so that the board is worth opening.
 
 - Each piece of homework is a room on the quest map with its subject, the teacher's name, the teacher's message and when it is due (today, tomorrow, a date, or a date that has passed), worked out on the school's clock, not the device's.
-- Once my teacher records my hand-in the room is cleared for good, marked as received by the teacher, and I cannot undo it. Before that I can tick it myself as my own checklist; the tick never reaches the teacher and resets when the page reloads, like XP and coins, which stay sample values until progress is kept on the server.
+- Once my teacher records my hand-in the room is cleared for good, marked as received by the teacher, and I cannot undo it. Before that I can tick it myself as my own checklist; the tick never reaches the teacher, resets when the page reloads and pays nothing; the XP and coins come when the teacher records the hand-in (kept on the server since the December 2026 student board review).
 - Today's lessons and the weekly scroll (Monday to Friday, a weekend day only when it is a school day, last and next week) come from the class timetable, with relief marked and holidays shown as no school. The current lesson is highlighted with the minutes left.
 - The class goal shows this week's hand-ins across the class as two numbers, never names. It is withheld in a class under 5 pupils (`CLASS_GOAL_MIN_PUPILS`), where a count points at the few who have not handed in.
 
@@ -204,7 +204,7 @@ Still open after Phase 4:
 1. **Legal review (D7) and gate G6.** Phase 5 (bullying reporting) must not start until a written legal review is received and the Phase 5 threat model is written. The third condition, MFA, was built on 18 November 2026 (two-step sign-in; OWASP review).
 2. **No real pupil data** until a legal review covers children's data under the PDPA and a school agrees (Conditions above).
 3. **Phase 0 interviews** are still outstanding: the slip lifetime, the reminder window, the note length and the meeting limits are judgements.
-4. **XP, coins, streak, relics and mastery** on the pupil's board are still sample values kept in the browser.
+4. **Streak, relics and mastery** on the pupil's board are still sample values. XP, coins, fight records, the shop and the pahlawan moved to the server in the December 2026 student board review (migration `1796203489519_pupil-progress.sql`): answers are checked on the server, only a level's first win pays, and purchases are checked against the server's balance.
 5. **A removed or disabled teacher's timetable slots stay** until an administrator changes the timetable, so a class may still show their lessons; the meeting list already leaves them out.
 
 ## Open questions

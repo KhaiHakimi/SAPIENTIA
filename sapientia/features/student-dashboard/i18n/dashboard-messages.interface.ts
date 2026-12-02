@@ -82,7 +82,7 @@ export interface DashboardMessages {
   guardianName: string;
   guardianHp: (percent: number) => string;
   guardianSealed: string;
-  guardianDown: (bonus: number) => string;
+  guardianDown: string;
 
   // Quest scroll
   scrollFrom: string;
@@ -109,7 +109,8 @@ export interface DashboardMessages {
   reminderText: (count: number, day: string) => string;
 
   // Feedback
-  toastLoot: (xp: number, coins: number) => string;
+  /** A pupil tick is their own checklist: the reward comes when the teacher records the hand-in. */
+  toastTicked: (xp: number, coins: number) => string;
   relicToast: (name: string) => string;
   levelUpTitle: (level: number) => string;
   levelUpText: (rank: string) => string;

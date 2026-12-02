@@ -22,11 +22,11 @@ interface ShopDialogProps {
   onAvatarChosen: () => void;
 }
 
-/** The coin shop: colours, card frames and avatars. Everything is cosmetic. */
+/** The coin shop: colours, card frames and avatars. Everything is cosmetic; the server decides every purchase. */
 export function ShopDialog({ open, onClose, balance, onAvatarChosen }: ShopDialogProps) {
   const text = useMessages(SHOP_MESSAGES);
   const { pick } = useLanguage();
-  const { state, buy, equip } = useShop();
+  const { state, busy, buy, equip } = useShop();
   const [tab, setTab] = useState<ShopKind>('skin');
   const [status, setStatus] = useState('');
   const tabs = useRef<Partial<Record<ShopKind, HTMLButtonElement | null>>>({});
@@ -45,16 +45,21 @@ export function ShopDialog({ open, onClose, balance, onAvatarChosen }: ShopDialo
     chooseTab(SHOP_KINDS[(SHOP_KINDS.indexOf(kind) + step + SHOP_KINDS.length) % SHOP_KINDS.length], true);
   };
 
-  const onBuy = (item: ShopItem) => {
-    const outcome = buy(item, balance);
+  const onBuy = async (item: ShopItem) => {
+    const outcome = await buy(item);
     if (outcome === 'not-enough-coins') setStatus(text.notEnoughCoins);
-    if (outcome !== 'bought') return;
+    if (outcome === 'failed') setStatus(text.failed);
+    if (outcome !== 'done') return;
     if (item.kind === 'avatar') onAvatarChosen();
     setStatus(text.bought(pick(item.name)));
   };
 
-  const onEquip = (item: ShopItem) => {
-    equip(item);
+  const onEquip = async (item: ShopItem) => {
+    const outcome = await equip(item);
+    if (outcome !== 'done') {
+      setStatus(text.failed);
+      return;
+    }
     if (item.kind === 'avatar') onAvatarChosen();
     setStatus(text.equipped(pick(item.name)));
   };
@@ -109,9 +114,10 @@ export function ShopDialog({ open, onClose, balance, onAvatarChosen }: ShopDialo
             owned={isOwned(state, item)}
             equipped={isEquipped(state, item)}
             affordable={balance >= item.price}
+            busy={busy}
             text={text}
-            onBuy={() => onBuy(item)}
-            onEquip={() => onEquip(item)}
+            onBuy={() => void onBuy(item)}
+            onEquip={() => void onEquip(item)}
           />
         ))}
       </div>

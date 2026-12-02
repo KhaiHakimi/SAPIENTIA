@@ -1,0 +1,3 @@
+.failed { max-width: 480px; margin: 18vh auto 0; padding: 24px; text-align: center; color: var(--text); background: var(--panel); }
+.failed p { margin: 0 0 16px; }
+.retry { min-height: 40px; padding: 0 18px; cursor: pointer; font: inherit; color: var(--accent-ink); background: var(--accent); border: 0; }

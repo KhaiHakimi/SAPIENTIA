@@ -2,11 +2,10 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { PLAYER_CHARACTER, type Character } from '@/features/characters';
-import { usePupilStore } from '@/shared/components/PupilStoreProvider';
-import { usePersistentStore } from '@/shared/hooks/usePersistentStore';
+import { usePupilProgress } from '@/features/pupil-progress/hooks/usePupilProgress';
 import type { PahlawanOutfit } from '../interfaces/outfit.interface';
 import { recolouredImageUrl } from '../services/outfit-image.service';
-import { isOriginalOutfit, pahlawanOutfitStores } from '../services/pahlawan-outfit.store';
+import { isOriginalOutfit } from '../services/pahlawan-outfit.service';
 
 interface DressedImages {
   outfit: PahlawanOutfit;
@@ -19,7 +18,9 @@ interface DressedImages {
  * recoloured pictures are ready (a few tens of milliseconds) the pahlawan is shown as drawn.
  */
 export function usePahlawanCharacter(): Character {
-  const outfit = usePersistentStore(usePupilStore(pahlawanOutfitStores));
+  const { clothes, sampin } = usePupilProgress().hero.outfit;
+  // Each save answers with a new object; keep the same one while the colours are the same, or the pictures would be redone.
+  const outfit = useMemo<PahlawanOutfit>(() => ({ clothes, sampin }), [clothes, sampin]);
   const [dressed, setDressed] = useState<DressedImages | null>(null);
 
   useEffect(() => {

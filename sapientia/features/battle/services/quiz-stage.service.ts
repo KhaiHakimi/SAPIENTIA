@@ -1,12 +1,13 @@
 import type { MonsterLevel } from '@/features/characters';
 import type { SchoolSubjectKey } from '@/shared/interfaces/school-subject.interface';
-import { QUIZ_BANK, QUIZ_CHAPTERS } from '../data/quiz-bank';
-import type { QuizChapter, QuizQuestion, QuizStage } from '../interfaces/quiz.interface';
-import { recordFor, type BattleStats } from './battle-stats.store';
+import { QUIZ_CHAPTERS } from '../data/quiz-chapters';
+import type { BattleRecord, BattleStats } from '../interfaces/battle-run.interface';
+import type { QuizChapter, QuizStage } from '../interfaces/quiz.interface';
 
 /**
- * Chapters and levels. Within a chapter the levels open in order: Medium once Easy has been beaten, and so on, so the student
- * builds up from recall to problems in context before facing the hardest monster.
+ * Chapters and levels. Within a chapter the levels open in order: Medium once Easy has been beaten, and so on, so the pupil
+ * builds up from recall to problems in context before facing the hardest monster. The server applies the same rule before it
+ * starts a fight, so a locked level cannot be fought by calling the API directly.
  */
 
 export const QUIZ_LEVELS: readonly MonsterLevel[] = [1, 2, 3, 4];
@@ -16,11 +17,18 @@ export const QUIZ_SUBJECTS: readonly SchoolSubjectKey[] = [...new Set(QUIZ_CHAPT
 
 export const chaptersFor = (subject: SchoolSubjectKey): QuizChapter[] => QUIZ_CHAPTERS.filter((chapter) => chapter.subject === subject);
 
-export const questionsFor = (stage: QuizStage): QuizQuestion[] =>
-  QUIZ_BANK.filter((question) => question.chapter === stage.chapter.id && question.level === stage.level);
-
 /** Battle records are kept per stage under this key. */
 export const stageKey = (stage: QuizStage): string => `${stage.chapter.id}:${stage.level}`;
+
+/** The stage a key names, or null when the chapter or level does not exist. */
+export function stageFromKey(key: string): QuizStage | null {
+  const [chapterId, levelText] = key.split(':');
+  const chapter = QUIZ_CHAPTERS.find((candidate) => candidate.id === chapterId);
+  const level = Number(levelText) as MonsterLevel;
+  return chapter && QUIZ_LEVELS.includes(level) ? { chapter, level } : null;
+}
+
+export const recordFor = (stats: BattleStats, key: string): BattleRecord => stats[key] ?? { attempts: 0, wins: 0 };
 
 export const isBeaten = (stats: BattleStats, stage: QuizStage): boolean => recordFor(stats, stageKey(stage)).wins > 0;
 

@@ -13,11 +13,11 @@ interface PupilStoreProviderProps {
   children: ReactNode;
 }
 
-/** Ties the board's saved data (photo, shop, battles, pahlawan) to the signed-in pupil. */
+/** Ties what the board saves in this browser (the profile photo) to the signed-in pupil. */
 export function PupilStoreProvider({ studentId, children }: PupilStoreProviderProps) {
   useEffect(() => {
-    removeLegacyPupilKeys();
-  }, []);
+    removeLegacyPupilKeys(studentId);
+  }, [studentId]);
   return <PupilIdContext.Provider value={studentId}>{children}</PupilIdContext.Provider>;
 }
 

@@ -15,3 +15,11 @@
   .plate { width: 46%; padding: 4px 8px 6px; }
   .nameRow, .label { font-size: .8rem; }
 }
+/* Short windows shrink the arena (BattleArena.module.css), so the plates shrink with it or they would hide both fighters. */
+@media (max-height: 760px) {
+  .plate { width: 38%; padding: 2px 6px 3px; border-width: 2px; }
+  .nameRow, .label { font-size: .62rem; }
+  .hpRow { margin-top: 1px; }
+  .bar { height: 9px; border-width: 1px; }
+  .number { display: none; }
+}

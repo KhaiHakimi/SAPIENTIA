@@ -1,4 +1,5 @@
 import type { Monster } from '../interfaces/character.interface';
+import { MONSTER_HIT } from '../constants/monster-hit.constants';
 import moves from './orang-bunian.module.css';
 
 /** Level 1, Easy: a heavy, slow forest ogre whose club blow shakes the whole arena. */
@@ -14,6 +15,6 @@ export const orangBunian: Monster = {
     frames: { idle: { first: 0, count: 4 }, attack: { first: 4, count: 7 }, hit: { first: 11, count: 2 }, die: { first: 13, count: 4 } },
   },
   moves: { attack: moves.attack, impact: moves.impact },
-  hit: 15,
+  hit: MONSTER_HIT[1],
   level: 1,
 };

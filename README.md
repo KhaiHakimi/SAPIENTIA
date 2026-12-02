@@ -50,14 +50,14 @@ The defining feature is **held delivery**. A task created outside working hours 
 | `sapientia/` | The web app (Next.js, PostgreSQL) | Staff accounts, tasks, held delivery, notifications, timetable, deadline check, extension requests, the workload view, relief suggestions, lesson records, the private hours log, the monthly report, the material bank, pupil and guardian accounts, homework, two-step sign-in, and the Phase 6 AI and MCP features (all off by default) are built and tested with fictional data. See `sapientia/README.md` |
 | `docs/` | OWASP review; stories and threat models for Phases 2, 3, 4 and 6, and the Phase 5 threat model | Written |
 
-Nothing is deployed: the app runs locally against a Docker database. Pupil accounts (Phase 4, Sprint 11) and homework (Sprint 12) are real but hold fictional data only. The student board shows the class's real homework and timetable; XP, coins, the streak, relics and subject mastery are still sample data.
+Nothing is deployed: the app runs locally against a Docker database. Pupil accounts (Phase 4, Sprint 11) and homework (Sprint 12) are real but hold fictional data only. The student board shows the class's real homework and timetable. XP, coins, fight records, shop purchases and the pahlawan are kept on the server; the streak, relics and subject mastery are still sample data.
 
 ## The student dashboard prototype
 
 A single HTML file that shows what the student side could feel like. It is built as a pixel-art dungeon game, but the underlying content is ordinary school work.
 
 **School life**
-- **Quest map:** each homework task is a "room". Marking it done earns XP and coins.
+- **Quest map:** each homework task is a "room". The pupil can tick it as their own checklist; the XP and coins are paid once the teacher records the hand-in.
 - **Level and streak:** XP raises the student's level; a streak counts consecutive days of work.
 - **Today's timetable and a weekly timetable**, including a marker when a relief teacher covers a lesson.
 - **Torch streak:** at the top of the page. Five torches for the school week light up as the student finishes at least one quest each day, with a running count of days in a row. Reminders are sent in the afternoon only.
@@ -77,7 +77,7 @@ A single HTML file that shows what the student side could feel like. It is built
 
 **Personalisation**
 - **My Warrior (Pahlawan Saya):** give the pahlawan a name and choose two outfit colours: one for the baju, trousers and tengkolok, one for the sampin (black, red, blue, white, green or purple). The colour shows in every battle frame, the menu icon and the preview; the swatches are the item pictures from the Malay warrior sheet (`art/outfit/`).
-- **Profile photo:** upload a picture, which is cropped, shrunk and stored in the browser.
+- **Profile photo:** upload a picture, which is cropped, shrunk and stored in the browser only (pictures of pupils are not uploaded).
 - **Shop:** coins buy cosmetic skins, card frames and avatars. Items are cosmetic only and never affect marks. Skins are Stone Keep, Royal Hall, Forest Ruins, Ember Forge and Sakura Garden, each with its own pixel-art background.
 - **Languages and themes:** Bahasa Melayu and English, light and dark.
 
@@ -121,7 +121,7 @@ The plan splits the work into phases. Each phase is useful on its own, and the m
 - `prototypes/landing/index.html`
 - `prototypes/student-dashboard/index.html`
 
-An internet connection is needed for the Google Fonts file. Student dashboard progress (photo, pahlawan name and outfit colours, shop purchases and battle records) is saved in the browser's local storage, so clearing site data resets it.
+An internet connection is needed for the Google Fonts file. The prototype's progress (photo, pahlawan name and outfit colours, shop purchases and battle records) is saved in the browser's local storage, so clearing site data resets it. The Next.js app keeps all of it except the photo on the server.
 
 **Web app.** It needs Node 26 and Docker Desktop; the steps (database, migrations, seed, worker) are in `sapientia/README.md`.
 

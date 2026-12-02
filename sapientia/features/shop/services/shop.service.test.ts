@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SHOP_STATE } from '../data/shop-catalogue';
-import { buyItem, equipItem, isOwned, itemById, parseShopState, spentCoins } from './shop.service';
+import { isEquipped, isOwned, itemById, shopStateFrom, wearing } from './shop.service';
 
 const royal = itemById('skin-royal')!;
 const stone = itemById('skin-stone')!;
@@ -11,28 +11,17 @@ describe('shop', () => {
     expect(isOwned(DEFAULT_SHOP_STATE, royal)).toBe(false);
   });
 
-  it('buys and wears an item when the student can afford it', () => {
-    const result = buyItem(DEFAULT_SHOP_STATE, royal, 100);
-    expect(result.outcome).toBe('bought');
-    expect(result.state.equipped.skin).toBe('royal');
-    expect(spentCoins(result.state)).toBe(80);
+  it('wears an item in its own place only', () => {
+    const look = wearing(DEFAULT_SHOP_STATE.equipped, royal);
+    expect(look).toEqual({ ...DEFAULT_SHOP_STATE.equipped, skin: 'royal' });
+    expect(isEquipped({ owned: ['skin-royal'], equipped: look }, royal)).toBe(true);
   });
 
-  it('refuses when there are not enough coins, and never buys twice', () => {
-    expect(buyItem(DEFAULT_SHOP_STATE, royal, 79).outcome).toBe('not-enough-coins');
-    const owned = buyItem(DEFAULT_SHOP_STATE, royal, 100).state;
-    expect(buyItem(owned, royal, 100).outcome).toBe('already-owned');
-  });
-
-  it('only equips owned items', () => {
-    expect(equipItem(DEFAULT_SHOP_STATE, royal).equipped.skin).toBe('stone');
-  });
-
-  it('ignores saved data that does not match the catalogue', () => {
-    const state = parseShopState(JSON.stringify({ owned: ['skin-royal', 'skin-made-up', 'skin-stone', 42], equipped: { skin: 'ember', frame: 'crown', avatar: 'squire' } }));
-    expect(state.owned).toEqual(['skin-royal']); // free and unknown ids dropped
-    expect(state.equipped.skin).toBe('stone'); // ember is not owned
-    expect(state.equipped.frame).toBe('bracket'); // crown is not owned
-    expect(parseShopState('{broken')).toEqual(DEFAULT_SHOP_STATE);
+  it('keeps only catalogue items that cost something, and wears only what is owned', () => {
+    const state = shopStateFrom(['skin-royal', 'skin-made-up', 'skin-stone', 'skin-royal'], { skin: 'ember', frame: 'crown', avatar: 'squire' });
+    expect(state.owned).toEqual(['skin-royal']);
+    expect(state.equipped).toEqual(DEFAULT_SHOP_STATE.equipped); // ember and crown are not owned
+    expect(shopStateFrom(['skin-royal'], { skin: 'royal' }).equipped.skin).toBe('royal');
+    expect(shopStateFrom([], {})).toEqual(DEFAULT_SHOP_STATE);
   });
 });

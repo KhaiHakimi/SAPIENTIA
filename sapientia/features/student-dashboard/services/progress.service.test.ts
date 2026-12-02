@@ -11,10 +11,7 @@ import {
   levelOf,
   newlyDone,
   rankIndex,
-  totalCoins,
-  totalXp,
   xpIntoLevel,
-  type TotalsInput,
 } from './progress.service';
 
 const TODAY = '2026-11-19'; // a Thursday
@@ -25,10 +22,6 @@ const quest = (id: string, dueOn: string, xp: number, handedIn = false): Quest =
 // Due today, tomorrow, Friday, and one the teacher has already recorded.
 const QUESTS: readonly Quest[] = [quest('math', TODAY, 30), quest('sci', '2026-11-20', 30), quest('bm', '2026-11-20', 60), quest('bi', '2026-11-18', 30, true)];
 const allTicked = { math: true, sci: true, bm: true };
-const base: TotalsInput = {
-  baseXp: 430, baseCoins: 120, quests: QUESTS, done: {},
-  battleWins: 0, battleBonusXp: 20, battleBonusCoins: 10, spentCoins: 0,
-};
 const relic = (id: string) => SAMPLE_RELICS.find((candidate) => candidate.id === id)!;
 
 describe('levels', () => {
@@ -60,41 +53,11 @@ describe('the teacher\'s record and the pupil\'s tick', () => {
   });
 });
 
-describe('totals', () => {
-  it('pays only for quests the pupil ticks on this visit', () => {
-    expect(totalXp(base)).toBe(430);
-    expect(totalXp({ ...base, done: { math: true } })).toBe(460);
-  });
-
-  it('adds the guardian bonus once every room is cleared, and takes it back on undo', () => {
-    expect(totalXp({ ...base, done: allTicked })).toBe(430 + 30 + 30 + 60 + 25);
-    expect(totalXp({ ...base, done: { ...allTicked, sci: false } })).toBe(430 + 30 + 60);
-  });
-
-  it('pays no guardian bonus when the teacher had already recorded everything', () => {
-    const recordedOnly = [quest('a', TODAY, 30, true)];
-    expect(isGuardianDefeated(recordedOnly, {})).toBe(true);
-    expect(totalXp({ ...base, quests: recordedOnly })).toBe(430);
-  });
-
-  it('counts battle wins and takes shop spending off the coins', () => {
-    expect(totalXp({ ...base, battleWins: 2 })).toBe(470);
-    expect(totalCoins({ ...base, battleWins: 1, spentCoins: 80 })).toBe(120 + 10 - 80);
-  });
-
-  it('never lets saved purchases push the demo balance below zero', () => {
-    expect(totalCoins({ ...base, spentCoins: 300 })).toBe(0);
-  });
-
-  it('keeps charging for purchases once spending passes the starting coins', () => {
-    // Royal Hall 80 and Owl Scholar 40 use up the 120; five battle wins earn 50; Studded Iron 50 spends it.
-    expect(totalCoins({ ...base, spentCoins: 80 + 40 })).toBe(0);
-    expect(totalCoins({ ...base, battleWins: 5, spentCoins: 80 + 40 })).toBe(50);
-    expect(totalCoins({ ...base, battleWins: 5, spentCoins: 80 + 40 + 50 })).toBe(0);
-  });
-});
-
 describe('guardian and torch', () => {
+  it('treats the guardian as defeated when the teacher had already recorded everything', () => {
+    expect(isGuardianDefeated([quest('a', TODAY, 30, true)], {})).toBe(true);
+  });
+
   it('drains guardian HP by the share of quest XP done', () => {
     expect(guardianHpPercent(QUESTS, {})).toBe(Math.round((120 / 150) * 100));
     expect(guardianHpPercent(QUESTS, allTicked)).toBe(0);
@@ -106,9 +69,10 @@ describe('guardian and torch', () => {
     expect(guardianHpPercent([], {})).toBe(0);
   });
 
-  it("lights today's torch once the pupil ticks a quest, not for a hand-in recorded before", () => {
-    expect(isTodayLit(QUESTS, {})).toBe(false);
-    expect(isTodayLit(QUESTS, { math: true })).toBe(true);
+  it("lights today's torch once the pupil ticks a quest or wins a fight, not for a hand-in recorded before", () => {
+    expect(isTodayLit(QUESTS, {}, false)).toBe(false);
+    expect(isTodayLit(QUESTS, { math: true }, false)).toBe(true);
+    expect(isTodayLit([], {}, true)).toBe(true);
     expect(currentStreak(3, true)).toBe(4);
   });
 });

@@ -8,7 +8,6 @@ import { PahlawanDialog } from '@/features/pahlawan/components/PahlawanDialog';
 import { AppearanceSync } from '@/features/shop/components/AppearanceSync';
 import { ShopDialog } from '@/features/shop/components/ShopDialog';
 import { SkinEffects } from '@/features/shop/components/SkinEffects';
-import { burstCoins } from '@/shared/feedback/coin-burst';
 import { usePupilStore } from '@/shared/components/PupilStoreProvider';
 import { useToast } from '@/shared/feedback/ToastProvider';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
@@ -33,7 +32,6 @@ import { MenuCard } from './sidebar/MenuCard';
 import { ProfileCard } from './sidebar/ProfileCard';
 
 const RELIC_TOAST_DELAY_MS = 1300;
-const LEVEL_UP_DELAY_MS = 500;
 
 /** The student home: sidebar (profile, menu) and the main grid of cards, plus every dialog they open. */
 export function StudentDashboard() {
@@ -61,14 +59,9 @@ export function StudentDashboard() {
     const result = progress.toggleQuest(questId);
     if (!result) return;
     setFreshRelicIds(result.freshRelics.map((relic) => relic.id));
-    if (result.nowDone) {
-      if (result.firstTick) burstCoins();
-      showToast(text.toastLoot(result.quest.xp, result.quest.coins));
-    }
+    if (result.nowDone && result.firstTick) showToast(text.toastTicked(result.quest.xp, result.quest.coins));
     const [firstRelic] = result.freshRelics;
     if (firstRelic) later(RELIC_TOAST_DELAY_MS, () => showToast(text.relicToast(pick(firstRelic.name))));
-    const { levelUp: newLevel } = result;
-    if (newLevel) later(LEVEL_UP_DELAY_MS, () => setLevelUp(newLevel));
   };
 
   return (

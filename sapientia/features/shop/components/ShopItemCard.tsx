@@ -11,12 +11,14 @@ interface ShopItemCardProps {
   owned: boolean;
   equipped: boolean;
   affordable: boolean;
+  /** A purchase or change is with the server. */
+  busy: boolean;
   text: ShopMessages;
   onBuy: () => void;
   onEquip: () => void;
 }
 
-export function ShopItemCard({ item, name, owned, equipped, affordable, text, onBuy, onEquip }: ShopItemCardProps) {
+export function ShopItemCard({ item, name, owned, equipped, affordable, busy, text, onBuy, onEquip }: ShopItemCardProps) {
   const label = equipped ? text.inUse : owned ? text.use : text.buy;
   return (
     <div className={[styles.item, equipped && styles.on].filter(Boolean).join(' ')}>
@@ -35,7 +37,7 @@ export function ShopItemCard({ item, name, owned, equipped, affordable, text, on
       <PixelButton
         size="small"
         variant={owned ? 'ghost' : 'primary'}
-        disabled={equipped || (!owned && !affordable)}
+        disabled={busy || equipped || (!owned && !affordable)}
         aria-label={`${label}: ${name}`}
         onClick={owned ? onEquip : onBuy}
       >

@@ -1,13 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePupilStore } from '@/shared/components/PupilStoreProvider';
-import { usePersistentStore } from '@/shared/hooks/usePersistentStore';
-import { shopStores } from '../services/shop.store';
+import { usePupilProgress } from '@/features/pupil-progress/hooks/usePupilProgress';
 
 /** Applies the worn skin and card frame to <html data-skin / data-frame>; globals.css turns those into colours and scenes. */
 export function AppearanceSync() {
-  const { skin, frame } = usePersistentStore(usePupilStore(shopStores)).equipped;
+  const { skin, frame } = usePupilProgress().shop.equipped;
   useEffect(() => {
     document.documentElement.dataset.skin = skin;
     document.documentElement.dataset.frame = frame;

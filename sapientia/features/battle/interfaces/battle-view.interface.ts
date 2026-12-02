@@ -1,6 +1,7 @@
 import type { TextOrLocalized } from '@/shared/interfaces/localized-text.interface';
 import type { Monster } from '@/features/characters';
 import type { BattleMessages } from '../i18n/battle-messages.interface';
+import type { AnswerRequest, AnswerResult, BattleFinish, BattleStart } from './battle-api.interface';
 import type { BattleRecord } from './battle-run.interface';
 import type { QuizStage } from './quiz.interface';
 
@@ -43,10 +44,12 @@ export interface BattleContext {
   messages: () => BattleMessages;
   pick: (value: TextOrLocalized) => string;
   heroName: () => string;
-  /** Count a finished fight and return the updated record. */
-  recordResult: (won: boolean) => BattleRecord;
-  /** Pay the first-win reward; false when this stage has already paid out this visit. */
-  claimFirstWin: () => boolean;
+  /** Starts a run on the server, which picks the questions and keeps their answers. */
+  start: () => Promise<BattleStart>;
+  /** Sends the option picked; the server scores it. */
+  answer: (runId: string, answer: AnswerRequest) => Promise<AnswerResult>;
+  /** A run has ended: show the totals the server answered with (XP, coins, records). */
+  finished: (finish: BattleFinish) => void;
   /** Celebration after a reward (coin burst). */
   celebrate: () => void;
 }

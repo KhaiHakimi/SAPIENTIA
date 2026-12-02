@@ -7,7 +7,6 @@ import { SegmentedBar } from '@/shared/components/SegmentedBar';
 import { formatDayShort } from '@/shared/i18n/format-date';
 import { subjectName } from '@/shared/i18n/subject-name';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
-import { GUARDIAN_BONUS_XP } from '../../constants/progress.constants';
 import { useStudentProgress } from '../../hooks/useStudentProgress';
 import { DASHBOARD_MESSAGES } from '../../i18n/dashboard.messages';
 import type { Quest } from '../../interfaces/quest.interface';
@@ -59,7 +58,7 @@ export function QuestMapCard({ className, onOpenQuest, onToggleQuest }: QuestMap
           <div>
             <b id={guardianTitleId}>{text.guardianName}</b>
             <SegmentedBar percent={guardianHpPercent} tone="boss" aria-labelledby={guardianTitleId} aria-valuetext={text.guardianHp(guardianHpPercent)} />
-            <p>{guardianDefeated ? text.guardianDown(GUARDIAN_BONUS_XP) : `${text.guardianHp(guardianHpPercent)}. ${text.guardianSealed}`}</p>
+            <p>{guardianDefeated ? text.guardianDown : `${text.guardianHp(guardianHpPercent)}. ${text.guardianSealed}`}</p>
           </div>
         </div>
       )}

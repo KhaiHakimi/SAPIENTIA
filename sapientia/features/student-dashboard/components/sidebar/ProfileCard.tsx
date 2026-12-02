@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type ChangeEvent } from 'react';
-import { shopStores } from '@/features/shop/services/shop.store';
+import { usePupilProgress } from '@/features/pupil-progress/hooks/usePupilProgress';
 import { PixelButton } from '@/shared/components/PixelButton';
 import { PixelCard } from '@/shared/components/PixelCard';
 import { PixelSprite } from '@/shared/components/PixelSprite';
@@ -24,7 +24,7 @@ export function ProfileCard() {
   const progress = useStudentProgress();
   const photoStore = usePupilStore(profilePhotoStores);
   const photo = usePersistentStore(photoStore);
-  const avatar = usePersistentStore(usePupilStore(shopStores)).equipped.avatar;
+  const avatar = usePupilProgress().shop.equipped.avatar;
   const fileInput = useRef<HTMLInputElement>(null);
   const xpTitleId = 'profile-xp';
 

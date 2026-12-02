@@ -62,7 +62,7 @@ describe('per-pupil stores', () => {
   it('removes data left under the old unscoped key without handing it to anyone', () => {
     storage.setItem('test.photo', 'photo of an unknown pupil');
     storage.setItem('sapientia.lang', 'en');
-    removeLegacyPupilKeys();
+    removeLegacyPupilKeys('pupil-g');
     expect(storage.getItem('test.photo')).toBeNull();
     expect(family.forPupil('pupil-g').getSnapshot()).toBe('');
     // Language and theme belong to the device, not the pupil.

@@ -6,6 +6,7 @@ import { CharacterPortrait } from '@/features/characters/components/CharacterPor
 import { ModalDialog } from '@/shared/components/ModalDialog';
 import { PixelButton } from '@/shared/components/PixelButton';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
+import { PAHLAWAN_NAME_MAX } from '../constants/pahlawan.constants';
 import { OUTFIT_COLOURS } from '../data/outfit-colours';
 import { usePahlawan } from '../hooks/usePahlawan';
 import { usePahlawanCharacter } from '../hooks/usePahlawanCharacter';
@@ -53,7 +54,7 @@ export function PahlawanDialog({ open, onClose }: PahlawanDialogProps) {
             <input
               id={inputId}
               type="text"
-              maxLength={12}
+              maxLength={PAHLAWAN_NAME_MAX}
               autoComplete="off"
               placeholder={text.defaultName}
               // Uncontrolled, so a space typed between two words is not trimmed away mid-typing; only the cleaned name is stored.

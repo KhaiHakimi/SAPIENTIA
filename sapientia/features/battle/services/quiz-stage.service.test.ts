@@ -1,29 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { QUIZ_BANK, QUIZ_CHAPTERS } from '../data/quiz-bank';
-import type { BattleStats } from './battle-stats.store';
-import { QUIZ_LEVELS, chaptersFor, isUnlocked, levelsBeaten, nextStage, questionsFor, stageKey } from './quiz-stage.service';
+import type { BattleStats } from '../interfaces/battle-run.interface';
+import { QUIZ_LEVELS, chaptersFor, isUnlocked, levelsBeaten, nextStage, recordFor, stageFromKey, stageKey } from './quiz-stage.service';
 
 const [maths1, maths2] = chaptersFor('math');
 const won = { attempts: 1, wins: 1 };
 const lost = { attempts: 2, wins: 0 };
-
-describe('the question bank', () => {
-  it('has questions at every level of every chapter', () => {
-    for (const chapter of QUIZ_CHAPTERS) {
-      for (const level of QUIZ_LEVELS) expect(questionsFor({ chapter, level }).length, `${chapter.id} level ${level}`).toBeGreaterThan(0);
-    }
-  });
-
-  it('has unique ids, known chapters and a right answer among the options', () => {
-    const chapterIds = new Set(QUIZ_CHAPTERS.map((chapter) => chapter.id));
-    expect(new Set(QUIZ_BANK.map((question) => question.id)).size).toBe(QUIZ_BANK.length);
-    for (const question of QUIZ_BANK) {
-      expect(chapterIds.has(question.chapter), question.id).toBe(true);
-      expect(question.options, question.id).toHaveLength(4);
-      expect(question.answer >= 0 && question.answer < question.options.length, question.id).toBe(true);
-    }
-  });
-});
 
 describe('unlocking levels', () => {
   it('opens Easy at once and each later level after the one before is beaten', () => {
@@ -51,5 +32,18 @@ describe('suggested next stage', () => {
 
   it('is nothing for a subject without quiz chapters', () => {
     expect(nextStage({}, 'pe')).toBeNull();
+  });
+});
+
+describe('stage keys', () => {
+  it('reads a key back into its stage and refuses unknown chapters and levels', () => {
+    expect(stageFromKey('math-1:3')).toEqual({ chapter: maths1, level: 3 });
+    expect(stageFromKey('math-9:1')).toBeNull();
+    expect(stageFromKey('math-1:5')).toBeNull();
+    expect(stageFromKey('math-1')).toBeNull();
+  });
+
+  it('treats a stage never fought as no attempts', () => {
+    expect(recordFor({}, 'sci-1:3')).toEqual({ attempts: 0, wins: 0 });
   });
 });

@@ -29,20 +29,8 @@ export interface QuizQuestion {
   why: LocalizedText;
 }
 
-/** One subject's sample chapters and questions. */
-export interface QuizSubjectBank {
-  chapters: readonly QuizChapter[];
-  questions: readonly QuizQuestion[];
-}
-
 /** What a fight is against: one level of one chapter. The monster is the one for that level. */
 export interface QuizStage {
   chapter: QuizChapter;
   level: MonsterLevel;
-}
-
-/** An option as shown in one fight: the answers are reshuffled every time. */
-export interface QuizChoice {
-  option: TextOrLocalized;
-  correct: boolean;
 }

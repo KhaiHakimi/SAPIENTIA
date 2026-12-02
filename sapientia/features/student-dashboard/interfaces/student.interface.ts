@@ -13,10 +13,8 @@ export interface SubjectMastery {
   percent: number;
 }
 
-/** The starting numbers for this visit; quests, battles and purchases move them from here. */
+/** Sample numbers the server does not keep yet. */
 export interface ProgressBaseline {
-  xp: number;
-  coins: number;
   /** Days in a row before today. */
   streak: number;
 }

@@ -2,7 +2,8 @@
 
 import type { ClassLesson } from '@/features/timetable/interfaces/timetable.interface';
 import { PixelSprite } from '@/shared/components/PixelSprite';
-import { useMessages } from '@/shared/i18n/useLanguage';
+import { subjectName } from '@/shared/i18n/subject-name';
+import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { useStudentProgress } from '../../hooks/useStudentProgress';
 import { DASHBOARD_MESSAGES } from '../../i18n/dashboard.messages';
 import { lessonSprite, slotProgress, slotStatus } from '../../services/timetable.service';
@@ -18,6 +19,7 @@ interface TimetableSlotRowProps {
 /** One lesson. Shared by the "today" card and the weekly scroll, so both show "now" and relief the same way. */
 export function TimetableSlotRow({ lesson, isToday, variant }: TimetableSlotRowProps) {
   const text = useMessages(DASHBOARD_MESSAGES);
+  const { lang } = useLanguage();
   const { clock } = useStudentProgress();
   const status = slotStatus(lesson, isToday, clock.minutes);
   const isNow = status === 'now';
@@ -31,7 +33,7 @@ export function TimetableSlotRow({ lesson, isToday, variant }: TimetableSlotRowP
         <PixelSprite name={lessonSprite(lesson.subjectName)} scale={2} className={styles.sprite} />
       </span>
       <div>
-        <b>{lesson.subjectName}</b>
+        <b>{subjectName(lesson.subjectName, lang)}</b>
         <div className={styles.sub}>
           {lesson.startTime}–{lesson.endTime}
           {progress && ` • ${text.minutesLeft(progress.minutesLeft)}`}

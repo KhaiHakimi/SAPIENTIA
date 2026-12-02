@@ -11,7 +11,8 @@ import { PixelCard } from '@/shared/components/PixelCard';
 import { PixelSprite } from '@/shared/components/PixelSprite';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import type { PixelSpriteName } from '@/shared/sprites/pixel-sprites';
-import { toggleTheme } from '@/shared/theme/theme.store';
+import { usePersistentStore } from '@/shared/hooks/usePersistentStore';
+import { themeStore, toggleTheme } from '@/shared/theme/theme.store';
 import { DASHBOARD_MESSAGES } from '../../i18n/dashboard.messages';
 import styles from '../../styles/Sidebar.module.css';
 
@@ -48,6 +49,7 @@ function Row({ href, onClick, icon, children }: { href?: string; onClick?: () =>
 /** Section links and the buttons that open the weekly timetable, shop and Pahlawan Saya, then language, theme and sign out. */
 export function MenuCard({ onOpenWeek, onOpenShop, onOpenPahlawan }: MenuCardProps) {
   const text = useMessages(DASHBOARD_MESSAGES);
+  const theme = usePersistentStore(themeStore);
   const battleText = useMessages(BATTLE_MESSAGES);
   const shopText = useMessages(SHOP_MESSAGES);
   const pahlawanText = useMessages(PAHLAWAN_MESSAGES);
@@ -82,7 +84,7 @@ export function MenuCard({ onOpenWeek, onOpenShop, onOpenPahlawan }: MenuCardPro
           BM | EN <span className="sr-only">{text.switchLanguage}</span>
         </button>
         <button className={`${styles.toolButton} px`} type="button" onClick={toggleTheme}>
-          {text.theme}
+          {text.theme}: {text.themeNames[theme]}
         </button>
         <button className={`${styles.toolButton} ${styles.signOut} px`} type="button" onClick={() => void signOut()}>
           {text.signOut}

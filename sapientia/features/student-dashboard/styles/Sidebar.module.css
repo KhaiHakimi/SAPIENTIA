@@ -32,7 +32,8 @@
 .navIcon { display: grid; place-items: center; flex: none; width: 26px; height: 28px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--bd); }
 .toolButton { flex: 1; font: 600 .8rem/1 var(--font); letter-spacing: .04em; padding: 0 14px; min-height: 40px; cursor: pointer; color: var(--text); background: var(--panel-2); border: 0; }
-.toolButton:hover { background: var(--bd); }
+/* Tinted towards the text colour, not filled with --bd: in the light theme --bd is a dark border and hid the label. */
+.toolButton:hover { background: color-mix(in srgb, var(--panel-2) 82%, var(--text)); }
 .signOut { flex-basis: 100%; }
 
 @media (max-width: 1000px) {

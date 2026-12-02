@@ -6,6 +6,7 @@ import { ChildMeetings } from '@/features/meetings/components/ChildMeetings';
 import { describeApiError } from '@/shared/api/api-error.messages';
 import calm from '@/shared/calm/Calm.module.css';
 import { formatDayShort } from '@/shared/i18n/format-date';
+import { subjectName } from '@/shared/i18n/subject-name';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { toggleTheme } from '@/shared/theme/theme.store';
 import { useCurrentGuardian, useGuardianSignOut } from '../hooks/useCurrentGuardian';
@@ -115,7 +116,7 @@ function ChildSection({ child, timeZone, onRefused }: { child: GuardianChild; ti
               {child.homework.map((item) => (
                 <tr key={item.id}>
                   <td>{formatDayShort(item.dueOn, lang)}</td>
-                  <td>{item.subjectName}</td>
+                  <td>{subjectName(item.subjectName, lang)}</td>
                   <td>
                     {item.title}
                     {item.details && <div className={calm.help}>{item.details}</div>}

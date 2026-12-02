@@ -5,6 +5,7 @@ import { PixelButton } from '@/shared/components/PixelButton';
 import { ScrollDialog, scrollStyles } from '@/shared/components/ScrollDialog';
 import { formatDayShort } from '@/shared/i18n/format-date';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
+import { isWeekInRange } from '@/features/timetable/services/class-week-range.service';
 import { useClassWeek } from '../../hooks/useClassWeek';
 import { useStudentProgress } from '../../hooks/useStudentProgress';
 import { DASHBOARD_MESSAGES } from '../../i18n/dashboard.messages';
@@ -44,15 +45,15 @@ export function WeekTimetableDialog({ open, onClose }: WeekTimetableDialogProps)
       wide
       actions={<PixelButton onClick={close}>{text.close}</PixelButton>}
     >
-      <p className={scrollStyles.intro}>{text.weekIntro}</p>
+      <p className={scrollStyles.intro}>{text.weekIntro(offset)}</p>
       <div className={styles.nav}>
-        <PixelButton variant="ghost" onClick={() => setOffset((weeks) => weeks - 1)}>
+        <PixelButton variant="ghost" disabled={!isWeekInRange(offset - 1)} onClick={() => setOffset((weeks) => weeks - 1)}>
           ‹ {text.weekPrevious}
         </PixelButton>
         <p className={styles.range} aria-live="polite">
           {text.weekRange(formatDayShort(monday, lang), formatDayShort(addDays(monday, 4), lang))}
         </p>
-        <PixelButton variant="ghost" onClick={() => setOffset((weeks) => weeks + 1)}>
+        <PixelButton variant="ghost" disabled={!isWeekInRange(offset + 1)} onClick={() => setOffset((weeks) => weeks + 1)}>
           {text.weekNext} ›
         </PixelButton>
       </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { formatDayShort } from '@/shared/i18n/format-date';
+import { subjectName } from '@/shared/i18n/subject-name';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { mondayOf } from '@/shared/services/school-clock.service';
 import { useClassWeek } from '../hooks/useClassWeek';
@@ -33,7 +34,7 @@ export function ReminderBanner({ onOpenQuest }: { onOpenQuest: (questId: string)
         {due.map((quest) => (
           <li key={quest.id}>
             <button type="button" className={styles.reminderLink} onClick={() => onOpenQuest(quest.id)}>
-              {quest.subjectName}: {quest.title}
+              {subjectName(quest.subjectName, lang)}: {quest.title}
             </button>
           </li>
         ))}

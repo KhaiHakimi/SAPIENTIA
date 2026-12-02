@@ -23,6 +23,7 @@ export const DASHBOARD_MESSAGES: Record<Lang, DashboardMessages> = {
     sectionsLabel: 'Bahagian',
     switchLanguage: 'Tukar bahasa / Switch language',
     theme: 'Tema',
+    themeNames: { dark: 'Gelap', light: 'Cerah' },
     signOut: 'Log Keluar',
     ranks: ['Novis', 'Pemula Ilmu', 'Pengembara Ilmu', 'Cendekia', 'Sarjana', 'Pakar Hikmah'],
     hello: (name) => `Selamat datang, ${name}!`,
@@ -45,7 +46,12 @@ export const DASHBOARD_MESSAGES: Record<Lang, DashboardMessages> = {
     weekButton: 'Jadual Seminggu',
     weekTitle: 'Jadual Waktu Seminggu',
     weekToday: 'Hari ini',
-    weekIntro: 'Semua kelas anda bagi minggu ini. Hari ini ditandakan dan kelas semasa diserlahkan.',
+    weekIntro: (offset) => {
+      if (offset === 0) return 'Semua kelas anda bagi minggu ini. Hari ini ditandakan dan kelas semasa diserlahkan.';
+      if (offset === -1) return 'Semua kelas anda bagi minggu lepas.';
+      if (offset === 1) return 'Semua kelas anda bagi minggu depan.';
+      return offset < 0 ? `Semua kelas anda bagi ${-offset} minggu yang lalu.` : `Semua kelas anda bagi ${offset} minggu dari sekarang.`;
+    },
     weekPrevious: 'Minggu lepas',
     weekNext: 'Minggu depan',
     weekRange: (from, to) => `${from} hingga ${to}`,
@@ -115,6 +121,7 @@ export const DASHBOARD_MESSAGES: Record<Lang, DashboardMessages> = {
     sectionsLabel: 'Sections',
     switchLanguage: 'Tukar bahasa / Switch language',
     theme: 'Theme',
+    themeNames: { dark: 'Dark', light: 'Light' },
     signOut: 'Sign Out',
     ranks: ['Novice', 'Apprentice', 'Explorer', 'Scholar', 'Sage', 'Master of Wisdom'],
     hello: (name) => `Welcome back, ${name}!`,
@@ -137,7 +144,12 @@ export const DASHBOARD_MESSAGES: Record<Lang, DashboardMessages> = {
     weekButton: 'Weekly Timetable',
     weekTitle: 'Weekly Timetable',
     weekToday: 'Today',
-    weekIntro: 'All your lessons for the week. Today is marked and the current lesson is highlighted.',
+    weekIntro: (offset) => {
+      if (offset === 0) return 'All your lessons for this week. Today is marked and the current lesson is highlighted.';
+      if (offset === -1) return 'All your lessons for last week.';
+      if (offset === 1) return 'All your lessons for next week.';
+      return offset < 0 ? `All your lessons for the week ${-offset} weeks ago.` : `All your lessons for the week ${offset} weeks from now.`;
+    },
     weekPrevious: 'Last week',
     weekNext: 'Next week',
     weekRange: (from, to) => `${from} to ${to}`,

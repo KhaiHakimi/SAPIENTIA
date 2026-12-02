@@ -1,9 +1,11 @@
 /* The battle screen has its own fixed palette, so it looks the same in the dark and light themes. */
 .battle { --gb-panel: #2a2118; --gb-panel-2: #3a2e20; --gb-line: #c9962c; --gb-edge: #1a140d; --gb-inner: #5a4528;
   --gb-ink: #f3e6c4; --gb-mid: #c9a86a; --gb-hp: #ff6b8a; --gb-ok: #3fcf6a; --gb-warn: #f0c020; --gb-low: #e03a3a;
-  position: relative; width: min(820px, calc(100% - 20px)); max-height: calc(100vh - 20px); padding: 10px; overflow-y: auto; text-align: left;
+  position: relative; width: min(820px, calc(100% - 20px)); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); padding: 10px; overflow-y: auto; text-align: left;
   color: var(--gb-ink); background: #0f0c09; }
-.close { position: absolute; top: 20px; left: 20px; z-index: 5; width: 34px; height: 34px; padding: 0; cursor: pointer; font: 700 1rem/1 var(--heading);
+/* Sticky, not absolute: on a short window the dialog scrolls, and the close button must stay in view. The negative bottom margin
+   lays it over the arena instead of pushing the arena down. */
+.close { position: sticky; top: 10px; z-index: 5; display: block; margin: 10px 0 -44px 10px; width: 34px; height: 34px; padding: 0; cursor: pointer; font: 700 1rem/1 var(--heading);
   color: var(--gb-ink); background: var(--gb-panel); border: 3px solid var(--gb-line); box-shadow: 0 0 0 3px var(--gb-edge); }
 .close:hover { background: var(--gb-panel-2); }
 
@@ -26,6 +28,12 @@
 .record { margin: 8px 2px 0; font-size: .78rem; color: var(--gb-mid); }
 
 @keyframes blink { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0; } }
+/* Short windows (a landscape phone, a small laptop panel): a smaller text box so the answers stay in view with the arena. */
+@media (max-height: 760px) {
+  .textBox { min-height: 4.4rem; padding-block: 10px; }
+  .menu { padding-block: 6px; }
+  .option { min-height: 36px; }
+}
 @media (max-width: 560px) {
   .menu { grid-template-columns: 1fr; }
   .textBox { font-size: 1rem; }

@@ -11,6 +11,7 @@ import { SkinEffects } from '@/features/shop/components/SkinEffects';
 import { burstCoins } from '@/shared/feedback/coin-burst';
 import { usePupilStore } from '@/shared/components/PupilStoreProvider';
 import { useToast } from '@/shared/feedback/ToastProvider';
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDay } from '@/shared/i18n/format-date';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { useStudentProgress } from '../hooks/useStudentProgress';
@@ -37,6 +38,7 @@ const LEVEL_UP_DELAY_MS = 500;
 /** The student home: sidebar (profile, menu) and the main grid of cards, plus every dialog they open. */
 export function StudentDashboard() {
   const text = useMessages(DASHBOARD_MESSAGES);
+  useDocumentTitle(`Sapientia • ${text.subtitle}`);
   const { lang, pick } = useLanguage();
   const showToast = useToast();
   const progress = useStudentProgress();

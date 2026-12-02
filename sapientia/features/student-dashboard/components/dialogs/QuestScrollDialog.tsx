@@ -4,6 +4,7 @@ import { PixelButton } from '@/shared/components/PixelButton';
 import { PixelSprite } from '@/shared/components/PixelSprite';
 import { ScrollDialog, scrollStyles } from '@/shared/components/ScrollDialog';
 import { formatDayShort } from '@/shared/i18n/format-date';
+import { subjectName } from '@/shared/i18n/subject-name';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { useStudentProgress } from '../../hooks/useStudentProgress';
 import { DASHBOARD_MESSAGES } from '../../i18n/dashboard.messages';
@@ -31,7 +32,7 @@ export function QuestScrollDialog({ questId, onClose, onToggle }: QuestScrollDia
     <ScrollDialog
       open={quest !== null}
       onClose={onClose}
-      eyebrow={quest ? `${text.room(index + 1)} • ${quest.subjectName}` : ''}
+      eyebrow={quest ? `${text.room(index + 1)} • ${subjectName(quest.subjectName, lang)}` : ''}
       title={quest ? quest.title : ''}
       closeLabel={text.close}
       actions={

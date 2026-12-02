@@ -5,6 +5,7 @@ import { PixelCard } from '@/shared/components/PixelCard';
 import { PixelSprite } from '@/shared/components/PixelSprite';
 import { SegmentedBar } from '@/shared/components/SegmentedBar';
 import { formatDayShort } from '@/shared/i18n/format-date';
+import { subjectName } from '@/shared/i18n/subject-name';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { GUARDIAN_BONUS_XP } from '../../constants/progress.constants';
 import { useStudentProgress } from '../../hooks/useStudentProgress';
@@ -107,7 +108,7 @@ function QuestRoom({ quest, number, isDone, onOpen, onToggle }: QuestRoomProps) 
         <div className={styles.meta}>
           {/* Status is text as well as colour (accessibility is not themeable). */}
           <span className={[styles.tag, isDone ? styles.ok : urgent && styles.urgent].filter(Boolean).join(' ')}>{tag}</span>
-          {quest.subjectName}
+          {subjectName(quest.subjectName, lang)}
         </div>
         <div className={styles.loot}>
           +{quest.xp} XP

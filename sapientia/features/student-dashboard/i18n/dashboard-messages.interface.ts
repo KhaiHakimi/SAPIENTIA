@@ -1,3 +1,4 @@
+import type { ThemeMode } from '@/shared/theme/theme.store';
 import type { DueStatus } from '../interfaces/quest.interface';
 
 export interface DashboardMessages {
@@ -23,6 +24,8 @@ export interface DashboardMessages {
   sectionsLabel: string;
   switchLanguage: string;
   theme: string;
+  /** The theme now on, shown on the theme button. */
+  themeNames: Record<ThemeMode, string>;
   signOut: string;
   ranks: readonly string[];
 
@@ -51,7 +54,8 @@ export interface DashboardMessages {
   weekButton: string;
   weekTitle: string;
   weekToday: string;
-  weekIntro: string;
+  /** Names the week on show: 0 is this week, -1 last week, 2 the week after next. */
+  weekIntro: (offset: number) => string;
   weekPrevious: string;
   weekNext: string;
   weekRange: (from: string, to: string) => string;

@@ -1,34 +1,25 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { CurrentGuardian } from '@/features/guardians/interfaces/guardian.interface';
 import type { CurrentStudent } from '@/features/students/interfaces/student.interface';
+import { NEWSPAPER_FONT_CLASSES } from '@/shared/fonts/newspaper-fonts';
 import { useVisitKey } from '@/shared/hooks/useVisitKey';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { toggleTheme } from '@/shared/theme/theme.store';
-import { cinzel, inter } from '../constants/login-fonts';
 import { OPEN_BOARD_DELAY_MS } from '../constants/login.constants';
 import type { SessionUser } from '../interfaces/session-user.interface';
 import { LOGIN_MESSAGES } from '../i18n/login.messages';
 import styles from '../styles/Login.module.css';
-import { AmbientMotes } from './AmbientMotes';
 import { LoginForm } from './LoginForm';
-import { LoginShowcase } from './LoginShowcase';
-
-function Seal({ size, className }: { size: number; className: string }) {
-  return (
-    <span className={className}>
-      <Image src="/brand/sapientia-logo.jpg" alt="" width={size} height={size} />
-    </span>
-  );
-}
 
 /**
- * The prototype's "Bilik Darjah" split login (prototypes/login, variant D). Once signed in, everyone sees the access seal; a
- * pupil is then taken to /student, a guardian to /guardian (each asks for a password of their own while still on the slip's)
- * and staff to /staff.
+ * The one sign-in page for every role, styled as a coupon cut from the front page's newspaper. Once signed in, everyone sees
+ * the access slip; a pupil is then taken to /student, a guardian to /guardian (each asks for a password of their own while
+ * still on the slip's) and staff to /staff.
  *
  * Every visit starts fresh: a kept-alive copy still "signed in" would open the board again by itself on return, and the board,
  * finding no session, would send it back here (a sign-in, sign-out loop). It would also show the last person's email.
@@ -55,8 +46,7 @@ function LoginScreen() {
   }, [destination, router]);
 
   return (
-    <div className={`${styles.page} ${cinzel.variable} ${inter.variable}`}>
-      <AmbientMotes />
+    <div className={`${styles.page} ${NEWSPAPER_FONT_CLASSES}`}>
       <div className={styles.tools}>
         <button type="button" onClick={toggleLang}>
           BM | EN <span className="sr-only">{text.switchLanguage}</span>
@@ -67,32 +57,29 @@ function LoginScreen() {
       </div>
 
       <div className={`${styles.stage} ${signedIn ? styles.opening : ''}`}>
-        <LoginShowcase text={text} />
-
         <main className={styles.pane} inert={signedIn}>
-          <div className={styles.card}>
-            <span className={`${styles.corner} ${styles.topLeft}`} aria-hidden="true" />
-            <span className={`${styles.corner} ${styles.topRight}`} aria-hidden="true" />
-            <span className={`${styles.corner} ${styles.bottomLeft}`} aria-hidden="true" />
-            <span className={`${styles.corner} ${styles.bottomRight}`} aria-hidden="true" />
+          <Link href="/" className={styles.masthead}>{text.masthead}</Link>
+          <p className={styles.mastheadNote}>{text.portalSubtitle}</p>
 
+          <div className={styles.card}>
             <div className={styles.cardHeader}>
-              <Seal size={48} className={styles.cardSeal} />
-              <div>
-                <h2>{text.title}</h2>
-                <p>{text.subtitle}</p>
-              </div>
+              <h1>{text.title}</h1>
+              <p>{text.subtitle}</p>
             </div>
 
             <LoginForm text={text} onStaffSignedIn={setStaff} onStudentSignedIn={setPupil} onGuardianSignedIn={setGuardian} />
 
             <p className={styles.demoBadge}>{text.demoBadge}</p>
           </div>
+
+          <Link href="/" className={styles.back}>{text.backToFront}</Link>
         </main>
 
         {signedIn && (
           <div className={styles.banner} role="status">
-            <Seal size={76} className={styles.bannerSeal} />
+            <span className={styles.bannerSeal}>
+              <Image src="/brand/sapientia-logo.jpg" alt="" width={72} height={72} />
+            </span>
             <h2>{text.successTitle}</h2>
             <p>
               {staff ? text.staffOpening(staff.name)

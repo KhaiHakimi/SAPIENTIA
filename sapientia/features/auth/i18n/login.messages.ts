@@ -3,18 +3,11 @@ import type { LoginMessages } from './login-messages.interface';
 
 export const LOGIN_MESSAGES: Record<Lang, LoginMessages> = {
   ms: {
+    masthead: 'Warta Sapientia',
     portalSubtitle: 'Sistem Penyelarasan Beban Tugas',
-    panelTitle: 'Tugas yang menghormati masa guru.',
-    leadDesc: 'Platform penyelarasan sekolah yang melindungi waktu rehat guru tanpa mengorbankan ketepatan pentadbiran.',
-    pillars: [
-      { title: 'Penahanan Tugas Luar Waktu', description: 'Arahan yang dihantar selepas waktu bertugas disimpan sehingga 7:30 pagi hari bekerja seterusnya.' },
-      { title: 'Penyelarasan Beban & Amaran Realistik', description: 'Amaran jika tarikh akhir terlalu dekat atau bertindih dengan beban sedia ada.' },
-      { title: 'Rekod Bukti Kerja Tanpa Kertas', description: 'Semakan dan penyerahan tugas direkodkan di satu tempat, tanpa laporan bertindih.' },
-    ],
-    metaPrototype: 'Prototaip. Data fiksyen sahaja.',
-    metaAffiliation: 'Pelajar & guru, satu portal',
+    backToFront: 'Kembali ke muka depan',
     title: 'Log Masuk',
-    subtitle: 'Murid: nama pengguna pada slip anda. Guru dan staf: emel sekolah.',
+    subtitle: 'Murid dan penjaga: nama pengguna pada slip anda. Guru dan staf: emel sekolah.',
     identifier: 'Emel atau nama pengguna',
     identifierPlaceholder: 'cth. aisyah0001',
     password: 'Kata laluan',
@@ -51,18 +44,11 @@ export const LOGIN_MESSAGES: Record<Lang, LoginMessages> = {
     theme: 'Tema',
   },
   en: {
+    masthead: 'The Sapientia Gazette',
     portalSubtitle: 'Workload Coordination System',
-    panelTitle: 'Tasks that respect teachers’ time.',
-    leadDesc: 'A school coordination platform that protects teachers’ rest time without losing administrative accuracy.',
-    pillars: [
-      { title: 'Held Delivery', description: 'Instructions sent after working hours are held until 7:30 am on the next working day.' },
-      { title: 'Workload Balance & Realistic Deadlines', description: 'A warning when a deadline is too close or clashes with existing work.' },
-      { title: 'Paperless Evidence of Work', description: 'Reviews and hand-ins are recorded in one place, with no duplicate reports.' },
-    ],
-    metaPrototype: 'Prototype. Fictional data only.',
-    metaAffiliation: 'Students & teachers, one portal',
+    backToFront: 'Back to the front page',
     title: 'Sign In',
-    subtitle: 'Pupils: the username on your slip. Teachers and staff: your school email.',
+    subtitle: 'Pupils and guardians: the username on your slip. Teachers and staff: your school email.',
     identifier: 'Email or username',
     identifierPlaceholder: 'e.g. aisyah0001',
     password: 'Password',

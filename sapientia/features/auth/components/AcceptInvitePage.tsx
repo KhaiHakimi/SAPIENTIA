@@ -5,11 +5,11 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { ApiError } from '@/shared/api/api-client';
 import { describeApiError, describeFieldError } from '@/shared/api/api-error.messages';
+import { NEWSPAPER_FONT_CLASSES } from '@/shared/fonts/newspaper-fonts';
 import { useVisitKey } from '@/shared/hooks/useVisitKey';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { toggleTheme } from '@/shared/theme/theme.store';
 import { OPEN_BOARD_DELAY_MS } from '../constants/login.constants';
-import { cinzel, inter } from '../constants/login-fonts';
 import { ACCEPT_INVITE_MESSAGES } from '../i18n/accept-invite.messages';
 import type { SessionUser } from '../interfaces/session-user.interface';
 import { acceptStaffInvite } from '../services/staff-auth.client';
@@ -77,7 +77,7 @@ function AcceptInviteScreen() {
   };
 
   return (
-    <div className={`${styles.page} ${cinzel.variable} ${inter.variable}`}>
+    <div className={`${styles.page} ${NEWSPAPER_FONT_CLASSES}`}>
       <div className={styles.tools}>
         <button type="button" onClick={toggleLang}>BM | EN <span className="sr-only">{text.switchLanguage}</span></button>
         <button type="button" onClick={toggleTheme}>{text.theme}</button>
@@ -86,7 +86,7 @@ function AcceptInviteScreen() {
         <div className={styles.card}>
           <div className={styles.cardHeader}>
             <div>
-              <h2>{text.title}</h2>
+              <h1>{text.title}</h1>
               <p>{text.subtitle}</p>
             </div>
           </div>

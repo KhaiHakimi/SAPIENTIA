@@ -194,10 +194,6 @@ export function LoginForm({ text, onStaffSignedIn, onStudentSignedIn, onGuardian
         <button type="submit" className={styles.submit} disabled={loading}>
           {loading && <span className={styles.spinner} aria-hidden="true" />}
           <span>{loading ? text.submitting : text.submit}</span>
-          <svg className={styles.submitArrow} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
         </button>
       </form>
 

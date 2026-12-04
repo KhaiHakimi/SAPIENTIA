@@ -1,18 +1,10 @@
 import type { LoginFieldError } from '../interfaces/account.interface';
 
-export interface LoginPillar {
-  title: string;
-  description: string;
-}
-
 export interface LoginMessages {
-  // Showcase panel
+  // Masthead above the card, as on the front page
+  masthead: string;
   portalSubtitle: string;
-  panelTitle: string;
-  leadDesc: string;
-  pillars: readonly [LoginPillar, LoginPillar, LoginPillar];
-  metaPrototype: string;
-  metaAffiliation: string;
+  backToFront: string;
 
   // Card
   title: string;

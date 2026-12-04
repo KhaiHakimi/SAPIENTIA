@@ -13,7 +13,10 @@ interface DemoAccountsProps {
   onUse: (account: DemoChoice) => void;
 }
 
-/** Lists the seeded sample pupils and guardian so testers need not remember them; "Use" fills the username but does not sign in. */
+/**
+ * Lists the seeded sample pupils and guardian so testers need not remember them; "Use" fills the username but does not sign in.
+ * Closed until asked for, so the sign-in form stays the first thing on the card.
+ */
 export function DemoAccounts({ text, onUse }: DemoAccountsProps) {
   const childName = (username: string) => DEMO_PUPILS.find((pupil) => pupil.username === username)?.name ?? username;
   const rows = [
@@ -21,7 +24,7 @@ export function DemoAccounts({ text, onUse }: DemoAccountsProps) {
     ...DEMO_GUARDIANS.map((guardian) => ({ ...guardian, role: text.guardianRole(childName(guardian.childUsername)) })),
   ];
   return (
-    <details className={styles.demo} open>
+    <details className={styles.demo}>
       <summary>{text.demoTitle}</summary>
       <p className={styles.demoIntro}>{text.demoIntro}</p>
       <ul className={styles.demoList}>

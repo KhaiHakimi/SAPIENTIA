@@ -2,10 +2,10 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState, type FormEvent } from 'react';
-import { cinzel, inter } from '@/features/auth/constants/login-fonts';
 import styles from '@/features/auth/styles/Login.module.css';
 import { ApiError } from '@/shared/api/api-client';
 import { describeApiError, describeFieldError } from '@/shared/api/api-error.messages';
+import { NEWSPAPER_FONT_CLASSES } from '@/shared/fonts/newspaper-fonts';
 import { useLanguage, useMessages } from '@/shared/i18n/useLanguage';
 import { toggleTheme } from '@/shared/theme/theme.store';
 import { useStudentSignOut } from '../hooks/useCurrentStudent';
@@ -77,7 +77,7 @@ export function ChoosePasswordPage({ name }: { name: string }) {
   );
 
   return (
-    <div className={`${styles.page} ${cinzel.variable} ${inter.variable}`}>
+    <div className={`${styles.page} ${NEWSPAPER_FONT_CLASSES}`}>
       <div className={styles.tools}>
         <button type="button" onClick={toggleLang}>BM | EN <span className="sr-only">{text.switchLanguage}</span></button>
         <button type="button" onClick={toggleTheme}>{text.theme}</button>
@@ -86,7 +86,7 @@ export function ChoosePasswordPage({ name }: { name: string }) {
         <div className={styles.card}>
           <div className={styles.cardHeader}>
             <div>
-              <h2>{text.title}</h2>
+              <h1>{text.title}</h1>
               <p>{text.subtitle(name)}</p>
             </div>
           </div>

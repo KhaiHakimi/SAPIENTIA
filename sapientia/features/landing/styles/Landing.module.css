@@ -1,0 +1,260 @@
+/* The front page as an old broadsheet that fills the screen (plan D8, magic scope). The paper keeps its own inks in both themes;
+   the desk seen while it spins in follows the theme. The root sets 16px because globals.css raises rem for VT323, so sizes here
+   are in em, and the base size grows a little on large screens. Decoration is CSS only (plan section 14, rule 5): no texture
+   image files to download. */
+.desk {
+  --paper: #ece0c4; --paper-deep: #e2d2ae; --ink: #1d1813; --ink-soft: #463b2f; --rule: #2b241c; --rule-soft: rgba(43, 36, 28, .35);
+  --accent: #7b1f1c; --gutter: clamp(16px, 4vw, 72px); --bar-height: 3.1em;
+  position: relative; min-height: 100vh; font: 400 clamp(16px, 13px + .28vw, 20px)/1.55 var(--font-body), Georgia, serif; color: var(--ink);
+  background: #0b0806; overflow-x: clip;
+}
+:global(:root[data-theme="light"]) .desk { --paper: #f4ecd9; --paper-deep: #ebdfc3; background: #c9b892; }
+.desk :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
+
+/* Section links glide to their story, unless the reader asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.desk) { scroll-behavior: smooth; }
+}
+
+/* ===== The sheet ===== */
+.paper {
+  position: relative; min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 6%, rgba(255, 255, 255, .35) 0%, transparent 40%),
+    radial-gradient(ellipse at 88% 96%, rgba(120, 85, 35, .16) 0%, transparent 45%),
+    linear-gradient(175deg, var(--paper) 0%, var(--paper-deep) 100%);
+  box-shadow: inset 0 0 120px rgba(110, 78, 30, .26);
+  transform-origin: 50% 45vh;
+  animation: arrive 1.25s cubic-bezier(.16, .84, .3, 1) both;
+}
+:global(:root[data-theme="light"]) .paper { box-shadow: inset 0 0 110px rgba(120, 88, 35, .18); }
+
+/* The paper spins in and lands, as enchanted papers do. */
+@keyframes arrive {
+  from { transform: rotate(-720deg) scale(.06); opacity: 0; }
+  35% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+.pageHead, .front, .imprint { padding-inline: var(--gutter); }
+
+/* ===== Top bar: edition and the reader's settings ===== */
+.topBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0 10px; }
+.editionNote { margin: 0; font: italic 400 .9em/1.3 var(--font-headline), Georgia, serif; color: var(--ink-soft); }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools button {
+  padding: 5px 11px; cursor: pointer; font: 600 .78em/1.2 var(--font-body), Georgia, serif; letter-spacing: .04em; color: var(--ink);
+  background: transparent; border: 1px solid var(--rule-soft); border-radius: 2px;
+}
+.tools button:hover { border-color: var(--rule); background: rgba(43, 36, 28, .06); }
+
+.signIn, .signInSmall {
+  display: inline-block; text-decoration: none; font: 400 1em/1 var(--font-headline), Georgia, serif; letter-spacing: .06em;
+  color: var(--paper); background: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px var(--paper);
+  transition: background .2s ease, color .2s ease;
+}
+.signInSmall { flex-shrink: 0; padding: 8px 16px 7px; font-size: .95em; }
+.signIn { display: block; margin-top: 16px; padding: 13px 18px 11px; text-align: center; font-size: 1.2em; }
+.signIn:hover, .signInSmall:hover { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3px var(--paper); }
+
+/* ===== Masthead ===== */
+.mastheadRow {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 10px 0 8px;
+  border-top: 3px double var(--rule);
+}
+.ear {
+  margin: 0; width: 10em; padding: 6px 10px; font: italic 400 .8em/1.35 var(--font-headline), Georgia, serif; text-align: center;
+  color: var(--ink-soft); border: 1px solid var(--rule-soft);
+}
+.earRight { justify-self: end; }
+.masthead {
+  display: flex; align-items: center; justify-content: center; gap: .3em; margin: 0;
+  font: 400 clamp(2.4em, 6.2vw, 7em)/1 var(--font-masthead), serif; letter-spacing: .01em; color: var(--ink); white-space: nowrap;
+}
+.crest { width: .78em; height: .78em; border-radius: 50%; filter: sepia(.85) contrast(1.15) brightness(.9); box-shadow: 0 0 0 2px var(--ink); }
+.dateline {
+  display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 2px;
+  border-top: 1px solid var(--rule); font: 600 .78em/1.3 var(--font-body), Georgia, serif; letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* ===== Section bar: stays at the top while reading ===== */
+.sectionBar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: var(--bar-height);
+  padding: 0 var(--gutter); background: linear-gradient(175deg, var(--paper) 0%, var(--paper-deep) 100%);
+  border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule);
+  box-shadow: 0 8px 14px -10px rgba(30, 20, 8, .45);
+}
+.sectionNav { flex: 1; min-width: 0; }
+.sectionNav ul { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.sectionNav li { flex-shrink: 0; }
+.sectionNav li + li { border-left: 1px solid var(--rule-soft); }
+.sectionNav a {
+  display: block; padding: .85em 1.1em .75em; white-space: nowrap; text-decoration: none;
+  font: 600 .76em/1.2 var(--font-body), Georgia, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  border-bottom: 3px solid transparent;
+}
+.sectionNav li:first-child a { padding-left: 0; }
+.sectionNav a:hover { color: var(--accent); }
+.sectionNav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+.anchor { scroll-margin-top: calc(var(--bar-height) + 16px); }
+
+/* ===== Front page grid: the lead story and a sidebar, then full-width rows ===== */
+.front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17em, 24em); gap: 0 clamp(24px, 2.4vw, 44px); padding-top: 20px; }
+/* The lead story stretches to its row, and its photograph takes any height left over, so it always ends level with the
+   sidebar beside it, whatever the screen width or language (a newspaper balances its columns the same way). */
+.lead { min-width: 0; display: flex; flex-direction: column; }
+.lead > .figureBlock { flex: 1 0 auto; display: flex; flex-direction: column; }
+.lead > .figureBlock > .photo { flex: 1 0 auto; }
+.sidebar { padding-left: clamp(24px, 2.4vw, 44px); border-left: 1px solid var(--rule-soft); }
+.quest {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 2.4vw, 44px); align-items: start;
+  margin-top: 26px; padding-top: 22px; border-top: 3px double var(--rule);
+}
+.notices { grid-column: 1 / -1; margin-top: 26px; padding-top: 6px; border-top: 3px double var(--rule); }
+
+.kicker { margin: 0 0 4px; font: 600 .74em/1.3 var(--font-body), Georgia, serif; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.headline { margin: 0 0 10px; font: 400 clamp(1.9em, 3.4vw, 3.6em)/1.04 var(--font-headline), Georgia, serif; letter-spacing: -.005em; }
+.standfirst { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-soft); font: italic 400 1.18em/1.4 var(--font-headline), Georgia, serif; color: var(--ink-soft); }
+
+.columns { columns: 3 16em; column-gap: 28px; column-rule: 1px solid var(--rule-soft); text-align: justify; hyphens: auto; }
+/* Browsers have no Malay hyphenation, so justified Malay leaves wide gaps between long words: set it ragged instead. */
+:global(html[lang="ms"]) .columns { text-align: left; }
+.columns p, .sideStory p, .door > p { margin: 0 0 .7em; }
+.columns p + p { text-indent: 1.4em; }
+.dropCap p:first-child::first-letter { float: left; margin: .04em .08em 0 0; font: 400 3.7em/.82 var(--font-headline), Georgia, serif; color: var(--ink); }
+
+/* Beside the sidebar the lead photograph starts as a wide panoramic strip, so it is never taller than needed; the flex rules
+   above then let it grow until the story ends level with the sidebar. */
+@media (min-width: 901px) {
+  .lead .classroom { aspect-ratio: 5 / 2; }
+  .lead .classroom img { object-position: 50% 60%; }
+}
+@media (min-width: 2000px) {
+  .lead .classroom { aspect-ratio: 3 / 1; }
+}
+
+/* ===== About Sapientia: the editorial, its promises and the facts box ===== */
+.about {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(17em, 24em); gap: 0 clamp(24px, 2.4vw, 44px);
+  align-items: start; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 3px double var(--rule);
+}
+.editorial { min-width: 0; }
+.promisesTitle {
+  margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); text-align: center;
+  font: 400 1.5em/1.2 var(--font-masthead), serif;
+}
+.promises {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); margin: 10px 0 0; padding: 0; list-style: none;
+  overflow: hidden; counter-reset: promise;
+}
+/* Same ruling as the notices: a left rule outside each item, clipped at the start of every row. */
+.promises li { counter-increment: promise; margin-left: -1px; padding: 4px 16px 6px; border-left: 1px solid var(--rule-soft); }
+.promises li::before {
+  content: counter(promise, upper-roman); display: block; margin-bottom: 2px;
+  font: 400 1.5em/1 var(--font-headline), Georgia, serif; color: var(--accent);
+}
+.promises strong { display: block; margin-bottom: 3px; font: 600 .8em/1.3 var(--font-body), Georgia, serif; letter-spacing: .12em; text-transform: uppercase; }
+.promises span { display: block; font-size: .95em; }
+
+.glance { padding: 18px 16px 12px; border: 1px solid var(--rule); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--rule-soft); }
+.glanceSeal {
+  display: block; width: 7em; height: 7em; margin: 0 auto 12px; border-radius: 50%;
+  filter: sepia(.85) contrast(1.15) brightness(.9); box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--paper), 0 0 0 6px var(--rule-soft);
+}
+.glance dl { margin: 6px 0 0; }
+.glance dl > div { padding: 8px 0; border-top: 1px dotted var(--rule-soft); }
+.glance dt { font: 600 .78em/1.3 var(--font-body), Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.glance dd { margin: 2px 0 0; font-size: .95em; }
+
+/* ===== Sidebar ===== */
+.door { padding: 16px 16px 18px; border: 1px solid var(--rule); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--rule-soft); }
+.boxTitle { margin: 0 0 8px; font: 400 1.6em/1.1 var(--font-headline), Georgia, serif; text-align: center; }
+.roles { margin: 10px 0 0; }
+.roles > div { padding: 8px 0; border-top: 1px dotted var(--rule-soft); }
+.roles dt { font: 600 .78em/1.3 var(--font-body), Georgia, serif; letter-spacing: .12em; text-transform: uppercase; }
+.roles dd { margin: 2px 0 0; font-size: .95em; }
+.example { display: block; font-style: italic; color: var(--ink-soft); }
+.sideStory { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.sideHeadline { margin: 0 0 8px; font: 400 1.45em/1.12 var(--font-headline), Georgia, serif; }
+
+/* ===== Moving photographs ===== */
+.figureBlock { margin: 0 0 16px; }
+.figureBlock figcaption { margin-top: 6px; font: italic 400 .86em/1.4 var(--font-headline), Georgia, serif; color: var(--ink-soft); }
+.photo {
+  position: relative; overflow: hidden; border: 1px solid var(--ink); background: #3a2d1f; container-type: inline-size;
+  filter: sepia(.8) saturate(.9) contrast(1.08) brightness(.96);
+  animation: flicker 4.2s steps(1) infinite;
+}
+/* Vignette and a slowly drifting grain, the marks of an old moving photograph. */
+.photo::before, .photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.photo::after { background: radial-gradient(ellipse at center, transparent 50%, rgba(35, 22, 8, .6) 100%); }
+.photo::before {
+  inset: -50%; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .9s steps(4) infinite;
+}
+.classroom { aspect-ratio: 16 / 9; }
+.classroom img { object-fit: cover; animation: drift 22s ease-in-out infinite alternate; }
+.battle {
+  aspect-ratio: 4 / 3; image-rendering: pixelated;
+  background: url("/scenes/forest-ruins-day.svg") center bottom / cover no-repeat;
+}
+.figure {
+  position: absolute; z-index: 1; background-repeat: no-repeat; image-rendering: pixelated;
+  width: calc(var(--cell-w) * .15cqw); aspect-ratio: var(--cell-w) / var(--cell-h);
+  bottom: calc(10% - (1 - var(--foot)) * var(--cell-h) * .15cqw);
+}
+.hero { left: 2%; }
+.monster { right: 0; }
+
+@keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-3%, -2%); } }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 25% { transform: translate(-6%, 4%); } 50% { transform: translate(5%, -3%); } 75% { transform: translate(-3%, -6%); }
+}
+@keyframes flicker { 0%, 100% { opacity: 1; } 37% { opacity: .93; } 38% { opacity: 1; } 71% { opacity: .96; } 72% { opacity: 1; } }
+
+/* ===== Notices: as many columns as fit, with a rule between neighbours ===== */
+.noticesTitle { margin: 0 0 10px; text-align: center; font: 400 1.9em/1.2 var(--font-masthead), serif; }
+.notices ul {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); margin: 0; padding: 0; list-style: none; overflow: hidden;
+  border-top: 1px solid var(--rule-soft);
+}
+/* Each notice draws its left rule one pixel outside itself; the list clips the one at the start of every row. */
+.notices li { margin-left: -1px; padding: 12px 18px 14px; border-left: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+.notices h3 { margin: 0 0 4px; font: 600 .8em/1.3 var(--font-body), Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+.notices p { margin: 0; font-size: .95em; }
+
+/* ===== Imprint ===== */
+.imprint { margin-top: 26px; padding-block: 12px 20px; border-top: 3px double var(--rule); text-align: center; font-size: .82em; color: var(--ink-soft); }
+.imprint p { margin: 0 0 2px; }
+
+/* ===== Paused, or reduced motion: everything stands still ===== */
+.desk[data-still] .photo, .desk[data-still] .photo::before, .desk[data-still] .classroom img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .paper, .photo, .photo::before, .classroom img { animation: none; }
+}
+
+/* ===== Smaller screens ===== */
+@media (max-width: 1200px) {
+  .mastheadRow { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .ear { display: none; }
+}
+@media (max-width: 900px) {
+  .front, .about { grid-template-columns: minmax(0, 1fr); }
+  .glance { margin-top: 20px; }
+  .sidebar { padding: 18px 0 0; margin-top: 10px; border-left: 0; border-top: 3px double var(--rule); }
+  .quest { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .columns { columns: 2 14em; }
+}
+@media (max-width: 560px) {
+  .masthead { font-size: clamp(1.7em, 9.4vw, 2.6em); white-space: normal; text-align: center; }
+  .crest { display: none; }
+  .dateline span:nth-child(2) { display: none; }
+  .columns { text-align: left; }
+  .sectionBar { gap: 8px; }
+  .signInSmall { padding: 7px 11px 6px; font-size: .88em; }
+  /* The links scroll sideways here: fade the edges so a cut-off word reads as "more this way". */
+  .sectionNav ul { scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 18px), transparent); }
+  .sectionNav li:first-child a { padding-left: 10px; }
+}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from 'r
 import { prefersReducedMotion } from '@/shared/services/motion.service';
 import { FRAME_MS, SHEET_SPAN } from '../constants/sprite.constants';
 import type { Character, SpriteAction, SpriteSheet } from '../interfaces/character.interface';
+import { cellCount, cellPosition } from '../services/sprite-sheet.service';
 import styles from '../styles/SpriteFigure.module.css';
 
 export interface PlayOptions {
@@ -24,12 +25,8 @@ interface SpriteFigureProps {
   ref?: Ref<SpriteFigureHandle>;
 }
 
-const cellCount = (sheet: SpriteSheet) => Object.values(sheet.frames).reduce((sum, frames) => sum + frames.count, 0);
-
 function backgroundPosition(sheet: SpriteSheet, action: SpriteAction, frame: number): string {
-  const cells = cellCount(sheet);
-  const cell = sheet.frames[action].first + frame;
-  return `${cells > 1 ? (cell / (cells - 1)) * 100 : 0}% 0`;
+  return cellPosition(sheet, sheet.frames[action].first + frame);
 }
 
 /**
